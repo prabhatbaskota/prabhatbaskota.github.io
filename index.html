@@ -1,815 +1,117 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta
-      name="description"
-      content="Prabhat Baskota — TU Wien Data Science student building knowledge graphs, traceable document workflows and reliable AI-assisted systems. Seeking AI engineering and research internships.">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prabhat Baskota — Reliable AI Systems</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
-      rel="stylesheet">
-    <style>
-      :root {
-        --bg: #faf9f5;
-        --bg-panel: #ffffff;
-        --bg-panel-raised: #f1efe7;
-        --text: #21242e;
-        --text-muted: #6b6f7e;
-        --border: #e4e1d6;
-        --sage: #4e7a64;
-        --slate: #545f87;
-        --font-display: "Space Grotesk", sans-serif;
-        --font-body: "IBM Plex Sans", sans-serif;
-        --font-mono: "IBM Plex Mono", monospace;
-      }
-
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-      html {
-        scroll-behavior: smooth;
-      }
-
-      body {
-        background: var(--bg);
-        color: var(--text);
-        font-family: var(--font-body);
-        line-height: 1.6;
-      }
-
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-      .wrap {
-        max-width: 900px;
-        margin: 0 auto;
-        padding: 0 28px;
-      }
-
-      /* ---------- Nav ---------- */
-      .nav {
-        position: sticky;
-        top: 0;
-        z-index: 50;
-        background: rgba(250, 249, 245, 0.88);
-        backdrop-filter: blur(8px);
-        border-bottom: 1px solid var(--border);
-      }
-      .nav-inner {
-        max-width: 900px;
-        margin: 0 auto;
-        padding: 18px 28px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-      .nav-logo {
-        font-family: var(--font-mono);
-        font-size: 14px;
-        color: var(--text);
-        letter-spacing: 0.02em;
-      }
-      .nav-logo span {
-        color: var(--sage);
-      }
-      .nav-links {
-        display: flex;
-        gap: 28px;
-      }
-      .nav-links a {
-        font-family: var(--font-mono);
-        font-size: 12px;
-        color: var(--text-muted);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        transition: color 0.2s ease;
-      }
-      .nav-links a:hover {
-        color: var(--sage);
-      }
-      @media (max-width: 640px) {
-        .nav-links {
-          display: none;
-        }
-      }
-
-      /* ---------- Hero / Intro ---------- */
-      .hero {
-        padding: 100px 0 70px;
-      }
-      .eyebrow {
-        font-family: var(--font-mono);
-        font-size: 12px;
-        color: var(--slate);
-        letter-spacing: 0.15em;
-        text-transform: uppercase;
-        margin-bottom: 20px;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-      .eyebrow::before {
-        content: "";
-        width: 24px;
-        height: 1px;
-        background: var(--slate);
-      }
-      h1 {
-        font-family: var(--font-display);
-        font-weight: 700;
-        font-size: clamp(2.2rem, 5.5vw, 3.6rem);
-        line-height: 1.1;
-        letter-spacing: -0.02em;
-        margin-bottom: 22px;
-      }
-      h1 .accent {
-        color: var(--sage);
-      }
-      .hero-sub {
-        font-size: clamp(1rem, 2vw, 1.15rem);
-        color: var(--text-muted);
-        max-width: 580px;
-        margin-bottom: 32px;
-      }
-      .hero-cta {
-        display: flex;
-        gap: 14px;
-        flex-wrap: wrap;
-      }
-      .btn {
-        font-family: var(--font-mono);
-        font-size: 13px;
-        padding: 12px 22px;
-        border-radius: 3px;
-        letter-spacing: 0.03em;
-        transition: all 0.25s ease;
-        border: 1px solid var(--border);
-      }
-      .btn-primary {
-        background: var(--sage);
-        color: #faf9f5;
-        font-weight: 500;
-        border-color: var(--sage);
-      }
-      .btn-primary:hover {
-        background: #93bba6;
-      }
-      .btn-ghost {
-        color: var(--text);
-      }
-      .btn-ghost:hover {
-        border-color: var(--slate);
-        color: var(--slate);
-      }
-
-      /* ---------- Section shared ---------- */
-      section {
-        padding: 80px 0;
-        border-top: 1px solid var(--border);
-      }
-      .section-head {
-        margin-bottom: 44px;
-      }
-      .stage-label {
-        font-family: var(--font-mono);
-        font-size: 12px;
-        color: var(--sage);
-        letter-spacing: 0.15em;
-        text-transform: uppercase;
-        margin-bottom: 10px;
-      }
-      h2 {
-        font-family: var(--font-display);
-        font-size: clamp(1.5rem, 3vw, 2rem);
-        font-weight: 600;
-      }
-
-      /* ---------- Entries (Education/Experience) ---------- */
-      .entry {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 6px;
-        padding: 26px 0;
-        border-bottom: 1px solid var(--border);
-      }
-      .entry:first-child {
-        padding-top: 0;
-      }
-      .entry:last-child {
-        border-bottom: none;
-        padding-bottom: 0;
-      }
-      @media (min-width: 680px) {
-        .entry {
-          grid-template-columns: 170px 1fr;
-          gap: 28px;
-        }
-      }
-      .entry-meta {
-        font-family: var(--font-mono);
-        font-size: 12px;
-        color: var(--text-muted);
-        letter-spacing: 0.03em;
-        padding-top: 3px;
-      }
-      .entry-body h3 {
-        font-family: var(--font-display);
-        font-size: 1.15rem;
-        font-weight: 600;
-        margin-bottom: 4px;
-      }
-      .entry-org {
-        font-size: 13px;
-        color: var(--slate);
-        margin-bottom: 10px;
-        font-family: var(--font-mono);
-      }
-      .entry-body ul {
-        list-style: none;
-      }
-      .entry-body li {
-        font-size: 14.5px;
-        color: var(--text-muted);
-        position: relative;
-        padding-left: 16px;
-        margin-bottom: 6px;
-      }
-      .entry-body li::before {
-        content: "—";
-        position: absolute;
-        left: 0;
-        color: var(--border);
-      }
-      .entry-tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-top: 12px;
-      }
-      .entry-tags span {
-        font-family: var(--font-mono);
-        font-size: 11px;
-        color: var(--sage);
-        border: 1px solid rgba(78, 122, 100, 0.28);
-        padding: 4px 9px;
-        border-radius: 3px;
-      }
-
-      /* ---------- Skills ---------- */
-      .skill-groups {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 20px;
-      }
-      @media (min-width: 720px) {
-        .skill-groups {
-          grid-template-columns: repeat(3, 1fr);
-        }
-      }
-      .skill-group {
-        background: var(--bg-panel);
-        border: 1px solid var(--border);
-        border-radius: 6px;
-        padding: 22px;
-      }
-      .skill-group h3 {
-        font-family: var(--font-mono);
-        font-size: 11px;
-        letter-spacing: 0.1em;
-        color: var(--slate);
-        text-transform: uppercase;
-        margin-bottom: 16px;
-      }
-      .chip-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-      .chip {
-        font-family: var(--font-mono);
-        font-size: 12px;
-        padding: 5px 10px;
-        border: 1px solid var(--border);
-        border-radius: 3px;
-        color: var(--text-muted);
-      }
-
-      /* ---------- Projects ---------- */
-      .project {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 16px;
-        padding: 30px 0;
-        border-bottom: 1px solid var(--border);
-      }
-      .project:first-child {
-        padding-top: 0;
-      }
-      .project:last-child {
-        border-bottom: none;
-        padding-bottom: 0;
-      }
-      @media (min-width: 720px) {
-        .project {
-          grid-template-columns: 140px 1fr;
-          gap: 32px;
-        }
-      }
-      .project-tag {
-        font-family: var(--font-mono);
-        font-size: 11px;
-        color: var(--text-muted);
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        padding-top: 4px;
-      }
-      .project h3 {
-        font-family: var(--font-display);
-        font-size: 1.25rem;
-        font-weight: 600;
-        margin-bottom: 10px;
-      }
-      .project p {
-        color: var(--text-muted);
-        margin-bottom: 14px;
-        max-width: 600px;
-      }
-      .stack-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-      .stack-row span {
-        font-family: var(--font-mono);
-        font-size: 11px;
-        color: var(--slate);
-        border: 1px solid rgba(84, 95, 135, 0.28);
-        padding: 4px 9px;
-        border-radius: 3px;
-      }
-      .entry-links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 14px;
-      }
-      .entry-links a {
-        font-family: var(--font-mono);
-        font-size: 11px;
-        color: var(--sage);
-        border: 1px solid rgba(78, 122, 100, 0.28);
-        padding: 5px 11px;
-        border-radius: 3px;
-        transition: background-color 0.2s ease;
-      }
-      .entry-links a:hover {
-        background-color: var(--bg-panel-raised);
-      }
-
-      /* ---------- Contact ---------- */
-      .contact-panel {
-        background: var(--bg-panel);
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        padding: 44px;
-      }
-      .contact-panel h2 {
-        margin-bottom: 14px;
-      }
-      .contact-panel .lede {
-        color: var(--text-muted);
-        margin-bottom: 30px;
-      }
-      .contact-links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 14px;
-      }
-
-      footer {
-        padding: 36px 0;
-        text-align: center;
-        font-family: var(--font-mono);
-        font-size: 11px;
-        color: var(--text-muted);
-        letter-spacing: 0.05em;
-      }
-
-      main section {
-        scroll-margin-top: 85px;
-      }
-      .architecture {
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin: 18px 0;
-        font-family: var(--font-mono);
-        font-size: 12px;
-      }
-      .architecture .node {
-        padding: 9px;
-        border: 1px solid var(--border);
-        border-radius: 3px;
-        background: var(--bg-panel);
-      }
-      .project .evidence {
-        font-size: 14px;
-        padding-left: 14px;
-        border-left: 2px solid var(--sage);
-      }
-      a:focus-visible {
-        outline: 2px solid var(--sage);
-        outline-offset: 4px;
-      }
-      .skip-link {
-        position: absolute;
-        left: 16px;
-        top: -80px;
-        background: var(--bg-panel);
-        padding: 10px;
-        z-index: 100;
-      }
-      .skip-link:focus {
-        top: 8px;
-      }
-      @media (max-width: 640px) {
-        .hero {
-          padding: 65px 0 50px;
-        }
-        section {
-          padding: 50px 0;
-        }
-        .contact-panel {
-          padding: 24px;
-        }
-        .wrap {
-          padding: 0 20px;
-        }
-        .nav-inner {
-          padding: 16px 20px;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <nav class="nav" aria-label="Main navigation">
-      <div class="nav-inner">
-        <div class="nav-logo">Prabhat<span>Baskota</span></div>
-        <div class="nav-links">
-          <a href="#projects">Projects</a><a href="#skills">Skills</a
-          ><a href="#education">Education</a><a href="#coursework">Coursework</a
-          ><a href="#contact">Contact</a>
-        </div>
-      </div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Prabhat Baskota, MSc Data Science student at TU Wien. Interests in knowledge graphs, document intelligence and reliable AI systems.">
+  <title>Prabhat Baskota</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 64px 24px 72px;
+      background: #fff;
+      color: #202124;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-wrap: break-word;
+    }
+    h1 { margin: 0 0 4px; font-size: 2rem; line-height: 1.25; font-weight: 650; }
+    h2 { margin: 0 0 20px; font-size: 1.15rem; line-height: 1.4; font-weight: 650; }
+    h3 { margin: 0 0 8px; font-size: 1rem; line-height: 1.5; font-weight: 600; }
+    p { margin: 0 0 12px; }
+    header { margin-bottom: 48px; }
+    header .affiliation { color: #50545a; margin-bottom: 20px; }
+    section { margin-top: 40px; }
+    article { margin-bottom: 28px; }
+    ol, ul { margin: 0; padding-left: 24px; }
+    li { margin-bottom: 12px; padding-left: 2px; }
+    .project-type { font-weight: 400; color: #50545a; }
+    a { color: #245b91; text-underline-offset: 3px; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 2px solid #245b91; outline-offset: 4px; }
+    .contact { margin-top: 16px; }
+    .separator { color: #70757a; padding: 0 6px; }
+    .skip-link { position: absolute; top: -80px; }
+    .skip-link:focus { top: 12px; background: #fff; }
+    @media (max-width: 480px) {
+      body { padding: 36px 20px 48px; }
+      h1 { font-size: 1.8rem; }
+      header { margin-bottom: 36px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header>
+    <h1>Prabhat Baskota</h1>
+    <p class="affiliation">MSc Data Science, TU Wien | Vienna, Austria</p>
+    <p>My interests include knowledge graphs, document intelligence and reliable AI systems.</p>
+    <nav class="contact" aria-label="Contact links">
+      <a href="https://github.com/prabhatbaskota">GitHub</a><span class="separator" aria-hidden="true">|</span>
+      <a href="https://linkedin.com/in/prabhatbaskota">LinkedIn</a><span class="separator" aria-hidden="true">|</span>
+      <a href="mailto:prabhatbaskota@gmail.com">Email</a>
     </nav>
-    <header class="hero">
-      <div class="wrap">
-        <div class="eyebrow">AI engineering &amp; research · TU Wien</div>
-        <h1>Reliable <span class="accent">AI Systems</span></h1>
-        <p class="hero-sub">
-          I'm Prabhat Baskota, a master's student in Data Science at TU Wien. I
-          build knowledge graphs and AI-assisted workflows with deterministic
-          checks, traceable evidence and human review. I'm seeking AI
-          engineering and research internships exploring trustworthy agents and
-          graph-based AI.
-        </p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="#projects">View projects</a
-          ><a class="btn btn-ghost" href="#contact">Get in touch</a>
-        </div>
-      </div>
-    </header>
-    <main id="main">
-      <section id="projects">
-        <div class="wrap">
-          <div class="section-head">
-            <div class="stage-label">Featured projects</div>
-            <h2>Knowledge, evidence and reliable execution</h2>
-          </div>
-          <article class="project">
-            <div class="project-tag">Academic · 2025/26</div>
-            <div>
-              <h3>Music Knowledge Graph</h3>
-              <p>
-                TU Wien · Introduction to Semantic Systems. Modeled a music
-                domain with an OWL ontology and RDF, connecting 3.3 million
-                synthetic PostgreSQL records across 10 tables through Ontop and
-                R2RML mappings.
-              </p>
-              <p>
-                Used SPARQL for retrieval, aggregation and enrichment;
-                materialized an enriched 1.96 GB RDF graph. Defined validation
-                rules in five SHACL node shapes. This is an academic knowledge
-                graph; full SHACL conformance has not been established.
-              </p>
-              <div
-                class="architecture"
-                role="img"
-                aria-label="Architecture: PostgreSQL to Ontop and R2RML to SPARQL to RDF export"
-              >
-                <span class="node">PostgreSQL</span
-                ><span aria-hidden="true">→</span
-                ><span class="node">Ontop / R2RML</span
-                ><span aria-hidden="true">→</span
-                ><span class="node">SPARQL</span
-                ><span aria-hidden="true">→</span
-                ><span class="node">RDF export</span>
-              </div>
-              <div class="stack-row">
-                <span>RDF</span><span>OWL</span><span>SPARQL</span
-                ><span>Ontop</span><span>R2RML</span><span>SHACL</span
-                ><span>PostgreSQL</span>
-              </div>
-            </div>
+  </header>
+  <main id="main">
+    <section aria-labelledby="projects">
+      <h2 id="projects">Selected Projects</h2>
+      <ol>
+        <li>
+          <article>
+            <h3>Music Knowledge Graph <span class="project-type">— TU Wien coursework</span></h3>
+            <p>For Introduction to Semantic Systems (2025/26), modeled a music domain using an OWL ontology and RDF over 3.3 million synthetic PostgreSQL records across 10 tables, mapped through Ontop and R2RML.
+            Used SPARQL for retrieval, aggregation and enrichment, materializing a 1.96 GB RDF graph.
+            Defined five SHACL node shapes for validation; full conformance has not been established for this academic graph.</p>
           </article>
-          <article class="project">
-            <div class="project-tag">Independent project</div>
-            <div>
-              <h3>BookMyPlace</h3>
-              <p>
-                A WhatsApp restaurant booking system integrating the OpenAI
-                Agents SDK with Groq as a structured message interpreter.
-                Deterministic PostgreSQL booking logic retains authority over
-                availability and reservations, with tenant isolation and
-                explicit confirmation before booking operations.
-              </p>
-              <p>
-                Persisted inference jobs, transactional outbox handling,
-                deterministic fallback and staff handover support recovery and
-                controlled execution.
-              </p>
-              <p class="evidence">
-                <strong>Documented local release:</strong> 176 backend/database
-                tests passed. A separate real-provider integration suite used
-                synthetic inputs and local PostgreSQL. In one local concurrency
-                test, 12 competing requests for the final table produced exactly
-                one saved reservation.
-              </p>
-              <p>
-                <strong>Hosted status:</strong> successful Groq interpretations
-                and read WhatsApp replies were observed. The natural agent-first
-                experience remains unfinished: delayed fallback, language
-                handling and wizard-dominated replies are known live issues. The
-                exact deployed revision remains unverified; local test results
-                do not establish hosted behavior.
-              </p>
-              <div class="stack-row">
-                <span>OpenAI Agents SDK</span><span>Groq</span
-                ><span>PostgreSQL</span><span>Automated testing</span>
-              </div>
-            </div>
+        </li>
+        <li>
+          <article>
+            <h3>BookMyPlace <span class="project-type">— Independent project</span></h3>
+            <p>A WhatsApp restaurant booking system using JavaScript/TypeScript and the OpenAI Agents SDK with Groq for structured interpretation, with deterministic PostgreSQL booking authority, tenant isolation, explicit confirmation, persisted jobs, a transactional outbox, fallback and staff handover.
+            The documented local release passed 176 backend/database tests and separate real-provider tests with synthetic inputs and local PostgreSQL; one local race between 12 requests for the final table saved exactly one reservation.
+            Hosted Groq interpretations and read WhatsApp replies were observed, but the deployed revision is unverified and the natural agent-first experience remains unfinished, with known fallback delays, language issues and wizard-dominated replies.</p>
           </article>
-          <article class="project">
-            <div class="project-tag">Independent prototype</div>
-            <div>
-              <h3>Nepal Doc AI</h3>
-              <p>
-                A Python document intelligence prototype combining OCR and field
-                extraction with evidence tracing back to source OCR blocks and
-                bounding boxes. Deterministic supplier/invoice matching uses
-                normalized supplier PAN and invoice number, then checks amounts
-                and dates for discrepancies.
-              </p>
-              <p>
-                Ambiguous duplicates, missing evidence and unavailable
-                comparison fields remain visible for human review, alongside
-                source references and original values.
-              </p>
-              <p class="evidence">
-                <strong>Evidence scope:</strong> three documented synthetic
-                invoice-matching tests cover supplier disambiguation and
-                discrepancies, duplicate reuse prevention, and source-linked
-                reporting. Real-invoice accuracy has not been validated.
-              </p>
-              <div class="stack-row">
-                <span>Python</span><span>OCR</span><span>Evidence tracing</span
-                ><span>Deterministic validation</span>
-              </div>
-            </div>
+        </li>
+        <li>
+          <article>
+            <h3>Nepal Doc AI <span class="project-type">— Independent prototype</span></h3>
+            <p>A Python prototype for OCR and field extraction with evidence traced to source blocks and bounding boxes; deterministic matching uses normalized supplier PAN and invoice number, then compares amounts and dates.
+            Three documented synthetic invoice-matching tests cover supplier disambiguation and discrepancies, duplicate reuse prevention, and reports retaining source references and original values.
+            Ambiguous duplicates, missing evidence and unavailable fields remain visible for human review; real-invoice accuracy has not been validated.</p>
           </article>
-          <article class="project">
-            <div class="project-tag">Academic · TU Wien</div>
-            <div>
-              <h3>Data Intensive Computing</h3>
-              <p>
-                Built MapReduce chi-square feature selection on a university
-                Hadoop cluster, replicated the pipeline in PySpark, and trained
-                a Spark ML classifier using ChiSqSelector and grid search.
-                Coursework also included a LocalStack serverless data pipeline.
-              </p>
-              <div class="stack-row">
-                <span>MapReduce / MRJob</span><span>PySpark</span
-                ><span>Spark ML</span><span>LocalStack</span>
-              </div>
-
-            </div>
-          </article>
-        </div>
-      </section>
-      <section id="skills">
-        <div class="wrap">
-          <div class="section-head">
-            <div class="stage-label">Skills</div>
-            <h2>Tools and current learning</h2>
-          </div>
-          <div class="skill-groups">
-            <div class="skill-group">
-              <h3>Knowledge graphs &amp; databases</h3>
-              <div class="chip-row">
-                <span class="chip">RDF</span><span class="chip">OWL</span
-                ><span class="chip">SPARQL</span><span class="chip">Ontop</span
-                ><span class="chip">R2RML</span><span class="chip">SHACL</span
-                ><span class="chip">SQL / PostgreSQL</span>
-              </div>
-            </div>
-            <div class="skill-group">
-              <h3>Programming &amp; testing</h3>
-              <div class="chip-row">
-                <span class="chip">Python</span
-                ><span class="chip">OpenAI Agents SDK</span
-                ><span class="chip">Automated testing</span
-                ><span class="chip">Database integration tests</span
-                ><span class="chip">Concurrency tests</span>
-              </div>
-            </div>
-            <div class="skill-group">
-              <h3>ML &amp; data engineering</h3>
-              <div class="chip-row">
-                <span class="chip">scikit-learn</span
-                ><span class="chip">Spark ML</span
-                ><span class="chip">PySpark</span
-                ><span class="chip">Hadoop / MRJob</span
-                ><span class="chip">LocalStack</span
-                ><span class="chip">R / Tidyverse</span
-                ><span class="chip">Shiny</span>
-              </div>
-            </div>
-            <div class="skill-group">
-              <h3>Currently learning</h3>
-              <div class="chip-row">
-                <span class="chip">GNNs</span><span class="chip">PyTorch</span
-                ><span class="chip">Agent evaluation</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section id="education">
-        <div class="wrap">
-          <div class="section-head">
-            <div class="stage-label">Education</div>
-            <h2>Where I've studied</h2>
-          </div>
-          <div class="entry">
-            <div class="entry-meta">2025 — Present</div>
-            <div class="entry-body">
-              <h3>TU Wien</h3>
-              <div class="entry-org">Masters in Data Science, Austria</div>
-              <ul>
-                <li>
-                  Coursework spanning statistical computing, machine learning,
-                  databases, and large-scale data processing
-                </li>
-                <li>
-                  Hands-on work with machine learning algorithms, Hadoop
-                  clusters, PySpark, and serverless AWS pipelines
-                </li>
-              </ul>
-              <div class="entry-tags">
-                <span>Machine Learning</span><span>Statistical Computing</span
-                ><span>Databases</span><span>Big Data</span>
-              </div>
-            </div>
-          </div>
-          <div class="entry">
-            <div class="entry-meta">2019 — 2023</div>
-            <div class="entry-body">
-              <h3>Institute of Engineering, Thapathali Campus</h3>
-              <div class="entry-org">
-                Industrial Engineering, Bachelor — Kathmandu, Nepal
-              </div>
-              <ul>
-                <li>
-                  Coursework spanning Production Process, Manufacturing
-                  Technology, Supply Chain Management
-                </li>
-                <li>Hands-on work with Machining, Tooling</li>
-              </ul>
-              <div class="entry-tags">
-                <span>Supply Chain</span><span>Optimization</span
-                ><span>CAD</span><span>Entrepreneurship</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section id="coursework">
-        <div class="wrap">
-          <div class="section-head">
-            <div class="stage-label">Additional academic work</div>
-            <h2>Selected coursework and projects</h2>
-          </div>
-          <div class="entry">
-            <div class="entry-meta">Accomplished</div>
-            <div class="entry-body">
-              <h3>Statistical Computing (AKSTA)</h3>
-              <div class="entry-org">TU Wien</div>
-              <ul>
-                <li>
-                  Built an interactive R Shiny app visualizing CIA World
-                  Factbook indicators
-                </li>
-                <li>
-                  Worked extensively with tidy data reshaping, closures, and
-                  ggplot2
-                </li>
-              </ul>
-              <div class="entry-links">
-
-                <a
-                  href="https://prabhatbaskota.shinyapps.io/interactive_dashboard/"
-                  target="_blank"
-                  rel="noopener"
-                  >Live Dashboard</a
-                >
-              </div>
-            </div>
-          </div>
-
-          <div class="entry">
-            <div class="entry-meta">Accomplished</div>
-            <div class="entry-body">
-              <h3>Social Media &amp; Academic Productivity — Research Study</h3>
-              <div class="entry-org">Survey Research Project</div>
-              <ul>
-                <li>
-                  Designed survey questions mapped directly to research
-                  hypotheses
-                </li>
-                <li>Structured a multi-author R Markdown report</li>
-              </ul>
-
-            </div>
-          </div>
-          <div class="entry">
-            <div class="entry-meta">Bachelor project</div>
-            <div class="entry-body">
-              <h3>Vegetable Segregation Using Image Processing</h3>
-              <p>
-                Explored image processing for sorting irregularly shaped
-                potatoes.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section id="contact">
-        <div class="wrap">
-          <div class="stage-label">Contact</div>
-          <div class="contact-panel">
-            <h2>Let's connect</h2>
-            <p class="lede">
-              Open to AI engineering and research internships, especially
-              knowledge graphs, graph learning and reliable agentic AI. Based in
-              Vienna, studying at TU Wien.
-            </p>
-            <div class="contact-links">
-              <a class="btn btn-primary" href="mailto:prabhatbaskota@gmail.com"
-                >Email me</a
-              >
-              <a
-                class="btn btn-ghost"
-                href="https://github.com/prabhatbaskota"
-                target="_blank"
-                rel="noopener"
-                >GitHub</a
-              >
-              <a
-                class="btn btn-ghost"
-                href="https://linkedin.com/in/prabhatbaskota"
-                target="_blank"
-                rel="noopener"
-                >LinkedIn</a
-              >
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-    <footer>Personal website of Prabhat Baskota</footer>
-  </body>
+        </li>
+      </ol>
+    </section>
+    <section aria-labelledby="education">
+      <h2 id="education">Education</h2>
+      <ul>
+        <li><strong>TU Wien</strong>, MSc Data Science<br>2025–present · Vienna, Austria</li>
+        <li><strong>Institute of Engineering, Thapathali Campus</strong>, Bachelor in Industrial Engineering<br>2019–2023 · Kathmandu, Nepal</li>
+      </ul>
+    </section>
+    <section aria-labelledby="coursework">
+      <h2 id="coursework">Additional Coursework</h2>
+      <article>
+        <h3>Data Intensive Computing</h3>
+        <p>TU Wien coursework: MapReduce chi-square feature selection on a university Hadoop cluster, a replicated PySpark pipeline, and a Spark ML classifier using ChiSqSelector and grid search. Also implemented a LocalStack serverless data pipeline.</p>
+      </article>
+      <article>
+        <h3>Statistical Computing</h3>
+        <p>TU Wien coursework: an interactive R Shiny app for CIA World Factbook indicators, using tidy data reshaping, closures and ggplot2. <a href="https://prabhatbaskota.shinyapps.io/interactive_dashboard/">Live dashboard</a>.</p>
+      </article>
+      <p>Other academic work includes a survey study on social media and academic productivity, with hypothesis-linked questions and a multi-author R Markdown report, and a bachelor project exploring image processing for sorting irregularly shaped potatoes.</p>
+    </section>
+    <section aria-labelledby="skills">
+      <h2 id="skills">Technical Skills</h2>
+      <ul>
+        <li>Knowledge graphs: RDF, OWL, SPARQL, Ontop, SHACL</li>
+        <li>Programming and data: Python (developing), SQL, R</li>
+        <li>Current learning: PyTorch, GNNs, agent evaluation</li>
+      </ul>
+    </section>
+  </main>
+</body>
 </html>
